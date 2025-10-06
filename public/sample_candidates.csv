@@ -1,0 +1,7 @@
+id,name,phone,split_shift,own_vehicle,source,tag,wa_status,ai_call_status,call_scheduled_at,audio_url,transcript,ai_score
+1,Anita Sharma,9876543210,Yes,Yes,Form,Maybe,confirmation pending,--,,,,
+2,Rahul Mehra,9123456780,Maybe,No,Form,Select,Confirmed,Scheduled,2025-10-10T10:00:00Z,public/audio/rahul.mp3,"Candidate sounds confident; basic answers ok",7
+3,Sneha Kulkarni,9988776655,No,Yes,Manual,Reject,failed,--,,,,
+4,Manish Gupta,9012345678,Yes,Maybe,Form,Maybe,confirmation pending,--,,,,
+5,Priya Nair,9001122334,Maybe,Yes,Form,Select,Confirmed,Done,2025-09-30T09:00:00Z,public/audio/priya.mp3,"Clear voice, strong fit",8
+6,Vikas Rao,9112233445,,No,Manual,Maybe,WA Fail,--,,,,
