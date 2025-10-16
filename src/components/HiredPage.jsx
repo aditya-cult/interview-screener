@@ -82,11 +82,8 @@ const HiredPage = ({ store }) => {
               >
                 <div className="flex items-start justify-between">
                   <div className="flex-1">
-                    <div className="flex items-center space-x-3 mb-2">
+                    <div className="mb-2">
                       <h3 className="text-lg font-semibold text-white">{candidate.name}</h3>
-                      <span className="px-3 py-1 bg-green-500/20 text-green-400 text-xs font-semibold rounded-full border border-green-500/30">
-                        HIRED
-                      </span>
                     </div>
                     
                     <div className="grid grid-cols-2 gap-4 mb-4">
@@ -95,12 +92,14 @@ const HiredPage = ({ store }) => {
                         <p className="text-sm text-gray-300">{candidate.phone}</p>
                       </div>
                       <div>
-                        <p className="text-xs text-gray-500 uppercase tracking-wider mb-1">Hired On</p>
+                        <p className="text-xs text-gray-500 uppercase tracking-wider mb-1">Moved On</p>
                         <p className="text-sm text-gray-300">
-                          {new Date(candidate.hired_at).toLocaleDateString('en-US', {
+                          {new Date(candidate.hired_at).toLocaleString('en-US', {
                             year: 'numeric',
                             month: 'long',
-                            day: 'numeric'
+                            day: 'numeric',
+                            hour: '2-digit',
+                            minute: '2-digit'
                           })}
                         </p>
                       </div>

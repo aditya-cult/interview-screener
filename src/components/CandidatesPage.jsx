@@ -1,16 +1,13 @@
 import { useState } from 'react';
 import { 
-  PlusIcon, 
-  ArrowUpTrayIcon
+  PlusIcon
 } from '@heroicons/react/24/outline';
 import CandidateTable from './CandidateTable';
 import AddCandidateModal from './modals/AddCandidateModal';
-import UploadCSVModal from './modals/UploadCSVModal';
 
 const CandidatesPage = ({ store }) => {
   const [activeTab, setActiveTab] = useState('Select');
   const [showAddModal, setShowAddModal] = useState(false);
-  const [showUploadModal, setShowUploadModal] = useState(false);
 
   const tabs = ['Select', 'Maybe', 'Reject'];
 
@@ -26,23 +23,13 @@ const CandidatesPage = ({ store }) => {
             <p className="text-sm text-gray-400">Manage and screen potential hires</p>
           </div>
           
-          <div className="flex items-center space-x-3">
-            <button
-              onClick={() => setShowUploadModal(true)}
-              className="flex items-center space-x-2 px-4 py-2.5 bg-gray-800/80 hover:bg-gray-700 text-gray-300 hover:text-white rounded-xl transition-all duration-200 border border-gray-700/50 hover:border-gray-600 hover:shadow-lg transform hover:scale-105"
-            >
-              <ArrowUpTrayIcon className="w-4 h-4" />
-              <span className="text-sm font-medium">Upload CSV</span>
-            </button>
-            
-            <button
-              onClick={() => setShowAddModal(true)}
-              className="flex items-center space-x-2 px-5 py-2.5 bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-indigo-400 text-white rounded-xl transition-all duration-200 shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/50 transform hover:scale-105"
-            >
-              <PlusIcon className="w-4 h-4" />
-              <span className="text-sm font-semibold">Add Candidate</span>
-            </button>
-          </div>
+          <button
+            onClick={() => setShowAddModal(true)}
+            className="flex items-center space-x-2 px-5 py-2.5 bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-indigo-400 text-white rounded-xl transition-all duration-200 shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/50 transform hover:scale-105"
+          >
+            <PlusIcon className="w-4 h-4" />
+            <span className="text-sm font-semibold">Add Candidate</span>
+          </button>
         </div>
 
         {/* Tabs */}
@@ -73,7 +60,7 @@ const CandidatesPage = ({ store }) => {
             <p className="text-gray-500">No candidates in this category</p>
           </div>
         ) : (
-          <CandidateTable candidates={candidates} store={store} />
+          <CandidateTable candidates={candidates} store={store} activeTab={activeTab} />
         )}
       </div>
 
@@ -85,16 +72,10 @@ const CandidatesPage = ({ store }) => {
             store.addCandidate(data);
             setShowAddModal(false);
           }}
-        />
-      )}
-
-      {showUploadModal && (
-        <UploadCSVModal
-          onClose={() => setShowUploadModal(false)}
-          onUpload={(data) => {
+          onUploadCSV={(data) => {
             const count = store.importFromCSV(data);
             alert(`Successfully imported ${count} candidates`);
-            setShowUploadModal(false);
+            setShowAddModal(false);
           }}
         />
       )}

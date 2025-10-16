@@ -6,5 +6,12 @@ export default defineConfig({
   plugins: [react()],
   server: {
     port: 8080,
+    allowedHosts: [
+      'nonpigmented-unmutteringly-dalia.ngrok-free.dev',
+      '.ngrok-free.app',
+      '.ngrok.io',
+      '.ngrok.app',
+      '.ngrok-free.dev'
+    ],
   },
 })

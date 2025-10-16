@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { InformationCircleIcon } from '@heroicons/react/24/outline';
 import TagBadge from './badges/TagBadge';
 import StatusBadge from './badges/StatusBadge';
 import ChangeTagModal from './modals/ChangeTagModal';
@@ -7,7 +8,7 @@ import CallDoneModal from './modals/CallDoneModal';
 import WhatsAppModal from './modals/WhatsAppModal';
 import CandidateDetailModal from './modals/CandidateDetailModal';
 
-const CandidateTable = ({ candidates, store }) => {
+const CandidateTable = ({ candidates, store, activeTab }) => {
   const [selectedCandidate, setSelectedCandidate] = useState(null);
   const [modalType, setModalType] = useState(null);
 
@@ -43,6 +44,11 @@ const CandidateTable = ({ candidates, store }) => {
     }
   };
 
+  const handleTriggerCall = (candidate) => {
+    // This will trigger WhatsApp and AI call
+    store.sendWhatsApp(candidate.id);
+  };
+
   return (
     <>
       <div className="bg-gradient-to-br from-gray-900 to-gray-950 rounded-xl border border-gray-800/50 overflow-hidden shadow-2xl">
@@ -65,17 +71,17 @@ const CandidateTable = ({ candidates, store }) => {
                 AI Score
               </th>
               <th className="px-6 py-4 text-left text-xs font-bold text-gray-300 uppercase tracking-wider">
-                Status
-              </th>
-              <th className="px-6 py-4 text-left text-xs font-bold text-gray-300 uppercase tracking-wider">
-                Tag
-              </th>
-              <th className="px-6 py-4 text-left text-xs font-bold text-gray-300 uppercase tracking-wider">
                 Source
               </th>
-              <th className="px-6 py-4 text-center text-xs font-bold text-gray-300 uppercase tracking-wider">
-                Hire ?
-              </th>
+              {activeTab === 'Reject' ? (
+                <th className="px-6 py-4 text-center text-xs font-bold text-gray-300 uppercase tracking-wider">
+                  Trigger Call
+                </th>
+              ) : (
+                <th className="px-6 py-4 text-center text-xs font-bold text-gray-300 uppercase tracking-wider">
+                  Next Round?
+                </th>
+              )}
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-800/50">
@@ -112,28 +118,33 @@ const CandidateTable = ({ candidates, store }) => {
                   )}
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap">
-                  <button
-                    onClick={() => handleStatusClick(candidate)}
-                    className="hover:opacity-80 transition-all transform hover:scale-105"
-                  >
-                    <StatusBadge status={getStatusDisplay(candidate)} />
-                  </button>
-                </td>
-                <td className="px-6 py-4 whitespace-nowrap">
-                  <button onClick={() => openModal(candidate, 'changeTag')} className="transform hover:scale-105 transition-transform">
-                    <TagBadge tag={candidate.tag} />
-                  </button>
-                </td>
-                <td className="px-6 py-4 whitespace-nowrap">
                   <span className="text-sm text-gray-400 font-medium">{candidate.source}</span>
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap text-center">
-                  <button
-                    onClick={() => store.changeTag(candidate.id, 'Hired')}
-                    className="px-3 py-1.5 text-xs bg-transparent border border-green-500/60 hover:border-green-400 text-green-400 hover:text-green-300 hover:bg-green-500/10 rounded-lg transition-all transform hover:scale-105 font-medium"
-                  >
-                    Mark Hired
-                  </button>
+                  {activeTab === 'Reject' ? (
+                    <div className="flex items-center justify-center space-x-2">
+                      <button
+                        onClick={() => handleTriggerCall(candidate)}
+                        className="px-3 py-1.5 text-xs bg-transparent border border-indigo-500/60 hover:border-indigo-400 text-indigo-400 hover:text-indigo-300 hover:bg-indigo-500/10 rounded-lg transition-all transform hover:scale-105 font-medium"
+                      >
+                        Trigger
+                      </button>
+                      <div className="relative group">
+                        <InformationCircleIcon className="w-4 h-4 text-gray-400 hover:text-gray-300 cursor-help" />
+                        <div className="absolute bottom-full right-0 mb-2 w-72 px-3 py-2 bg-gray-800 text-white text-xs rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 border border-gray-700 whitespace-normal">
+                          This will trigger a WhatsApp message and subsequently an AI call for this person
+                          <div className="absolute top-full right-4 -mt-1 w-2 h-2 bg-gray-800 border-r border-b border-gray-700 transform rotate-45"></div>
+                        </div>
+                      </div>
+                    </div>
+                  ) : (
+                    <button
+                      onClick={() => store.changeTag(candidate.id, 'Hired')}
+                      className="px-3 py-1.5 text-xs bg-transparent border border-green-500/60 hover:border-green-400 text-green-400 hover:text-green-300 hover:bg-green-500/10 rounded-lg transition-all transform hover:scale-105 font-medium"
+                    >
+                      Move
+                    </button>
+                  )}
                 </td>
               </tr>
             ))}

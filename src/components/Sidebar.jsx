@@ -3,8 +3,8 @@ import { UsersIcon, CalendarIcon, CheckCircleIcon } from '@heroicons/react/24/ou
 const Sidebar = ({ currentPage, onPageChange, counts }) => {
   const menuItems = [
     { id: 'candidates', label: 'Candidates', icon: UsersIcon, count: counts.candidates },
-    { id: 'schedule', label: 'Schedule & Errors', icon: CalendarIcon, count: counts.schedule },
-    { id: 'hired', label: 'Hired', icon: CheckCircleIcon, count: counts.hired },
+    { id: 'schedule', label: 'Schedule', icon: CalendarIcon, count: counts.schedule },
+    { id: 'hired', label: 'Next Round', icon: CheckCircleIcon, count: counts.hired },
   ];
 
   return (
