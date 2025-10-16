@@ -29,17 +29,6 @@ export const getScoreSuggestion = (score) => {
   return { tag: 'Reject', reason: 'Low score - Not recommended' };
 };
 
-// Add audit log entry to candidate
-const addAuditLog = (candidate, action) => {
-  const log = candidate.audit_log || [];
-  log.push({
-    timestamp: new Date().toISOString(),
-    action
-  });
-  // Keep only last 3 entries
-  return log.slice(-3);
-};
-
 export const useStore = () => {
   const [candidates, setCandidates] = useState(() => {
     const stored = localStorage.getItem(STORAGE_KEY);
@@ -81,7 +70,6 @@ export const useStore = () => {
       name: candidateData.name,
       phone: candidateData.phone,
       city: candidateData.city || '',
-      area: candidateData.area || '',
       current_status: candidateData.current_status || '',
       education: candidateData.education || '',
       expected_compensation: candidateData.expected_compensation || '',
@@ -98,24 +86,17 @@ export const useStore = () => {
       ai_score: null,
       hired_at: null,
       hired_note: '',
-      gform_data: candidateData.gform_data || null,
-      audit_log: [
-        { timestamp: new Date().toISOString(), action: `Candidate added via ${candidateData.source || 'Manual'}` }
-      ]
+      gform_data: candidateData.gform_data || null
     };
     setCandidates([...candidates, newCandidate]);
     return newCandidate;
   };
 
   // Update candidate
-  const updateCandidate = (id, updates, auditAction) => {
+  const updateCandidate = (id, updates) => {
     setCandidates(candidates.map(c => {
       if (c.id === id) {
-        const updated = { ...c, ...updates };
-        if (auditAction) {
-          updated.audit_log = addAuditLog(c, auditAction);
-        }
-        return updated;
+        return { ...c, ...updates };
       }
       return c;
     }));
@@ -127,15 +108,13 @@ export const useStore = () => {
     if (!candidate) return;
 
     const updates = { tag: newTag };
-    let auditAction = `Tag changed to ${newTag}`;
 
     if (newTag === 'Hired') {
       updates.hired_at = new Date().toISOString();
       updates.hired_note = note;
-      auditAction = `Marked as Hired${note ? ': ' + note : ''}`;
     }
 
-    updateCandidate(id, updates, auditAction);
+    updateCandidate(id, updates);
   };
 
   // Send WhatsApp (simulated)
@@ -143,7 +122,7 @@ export const useStore = () => {
     // 10% chance of failure for demo
     const failed = Math.random() < 0.1;
     const status = failed ? 'failed' : 'confirmation pending';
-    updateCandidate(id, { wa_status: status }, `WhatsApp message ${failed ? 'failed' : 'sent'}`);
+    updateCandidate(id, { wa_status: status });
   };
 
   // Confirm time slot (simulated)
@@ -152,7 +131,7 @@ export const useStore = () => {
       wa_status: 'Confirmed',
       call_scheduled_at: timeSlot,
       ai_call_status: 'Scheduled'
-    }, `Call scheduled for ${new Date(timeSlot).toLocaleString()}`);
+    });
   };
 
   // Run AI call (simulated)
@@ -178,7 +157,7 @@ export const useStore = () => {
       ai_score: score,
       audio_url: audio,
       transcript: transcript
-    }, `AI call completed - Score: ${score}`);
+    });
 
     return { score, suggestion: getScoreSuggestion(score) };
   };
@@ -188,7 +167,7 @@ export const useStore = () => {
     updateCandidate(id, {
       call_scheduled_at: dateTime,
       ai_call_status: 'Scheduled'
-    }, `Call scheduled for ${new Date(dateTime).toLocaleString()}`);
+    });
   };
 
   // Import from CSV
@@ -212,10 +191,7 @@ export const useStore = () => {
         ai_score: row.ai_score ? parseInt(row.ai_score) : null,
         hired_at: null,
         hired_note: '',
-        gform_data: row.gform_data || null,
-        audit_log: [
-          { timestamp: new Date().toISOString(), action: 'Candidate imported from CSV' }
-        ]
+        gform_data: row.gform_data || null
       };
       imported.push(candidate);
     });
@@ -227,7 +203,7 @@ export const useStore = () => {
   const retryWhatsApp = (id) => {
     const failed = Math.random() < 0.1;
     const status = failed ? 'failed' : 'confirmation pending';
-    updateCandidate(id, { wa_status: status }, `WhatsApp retry ${failed ? 'failed' : 'successful'}`);
+    updateCandidate(id, { wa_status: status });
   };
 
   // Get candidates by tag (excluding Hired, only show Call Done status)

@@ -48,6 +48,10 @@ const createCandidate = (id, name, phone, shift, vehicle, source, callStatus, sc
   const isDone = callStatus === 'Done';
   const isScheduled = callStatus === 'Scheduled';
   const isPending = callStatus === 'Pending';
+  const isRetry1 = callStatus === '1st Retry';
+  const isRetry2 = callStatus === '2nd Retry';
+  const isRetry3 = callStatus === '3rd Retry';
+  const isFailed = callStatus === 'Failed';
   
   let wa_status = '--';
   let ai_call_status = '--';
@@ -67,6 +71,22 @@ const createCandidate = (id, name, phone, shift, vehicle, source, callStatus, sc
     wa_status = 'Confirmed';
     ai_call_status = 'Scheduled';
     call_scheduled_at = new Date(Date.now() + Math.random() * 7 * 24 * 60 * 60 * 1000).toISOString();
+  } else if (isRetry1) {
+    wa_status = 'Confirmed';
+    ai_call_status = '1st retry scheduled';
+    call_scheduled_at = new Date(Date.now() + Math.random() * 2 * 24 * 60 * 60 * 1000).toISOString();
+  } else if (isRetry2) {
+    wa_status = 'Confirmed';
+    ai_call_status = '2nd retry scheduled';
+    call_scheduled_at = new Date(Date.now() + Math.random() * 3 * 24 * 60 * 60 * 1000).toISOString();
+  } else if (isRetry3) {
+    wa_status = 'Confirmed';
+    ai_call_status = '3rd retry scheduled';
+    call_scheduled_at = new Date(Date.now() + Math.random() * 4 * 24 * 60 * 60 * 1000).toISOString();
+  } else if (isFailed) {
+    wa_status = 'Confirmed';
+    ai_call_status = 'Failed';
+    call_scheduled_at = new Date(Date.now() - Math.random() * 2 * 24 * 60 * 60 * 1000).toISOString();
   } else if (isPending) {
     wa_status = 'confirmation pending';
   } else if (Math.random() > 0.7) {
@@ -152,6 +172,13 @@ export const SEED_CANDIDATES = [
   createCandidate(10, "Rajesh Kumar", "9012348765", "No", "Yes", "Form", "Scheduled", null, {exp: "2 years", why: "Advancement", avail: "Immediate"}),
   createCandidate(16, "Vikram Bhatt", "9012347890", "Maybe", "Yes", "Form", "Scheduled", null, {exp: "3 years", why: "Exciting brand", avail: "2 weeks"}),
   createCandidate(21, "Simran Kaur", "9988772233", "Maybe", "Maybe", "Form", "Scheduled", null, {exp: "2 years", why: "Fast growing", avail: "2 weeks"}),
+  
+  // Retry scheduled candidates
+  createCandidate(42, "Lakshmi Nair", "9876512345", "Yes", "Yes", "Form", "1st Retry", null, {exp: "4 years", why: "Career growth", avail: "Immediate"}),
+  createCandidate(43, "Sandeep Gupta", "9988765432", "Maybe", "Yes", "Form", "2nd Retry", null, {exp: "3 years", why: "Brand value", avail: "2 weeks"}),
+  createCandidate(44, "Priyanka Singh", "9123467890", "Yes", "Maybe", "Form", "3rd Retry", null, {exp: "5 years", why: "Opportunity", avail: "1 month"}),
+  createCandidate(45, "Ramesh Kumar", "9001134567", "Maybe", "Maybe", "Form", "Failed", null, {exp: "2 years", why: "Learning", avail: "Immediate"}),
+  
   createCandidate(29, "Kritika Malhotra", "9001126677", "Maybe", "Maybe", "Form", "Scheduled", null, {exp: "2 years", why: "Growth potential", avail: "1 month"}),
   createCandidate(32, "Varun Sinha", "9123458765", "Maybe", "Yes", "Form", "Scheduled", null, {exp: "3 years", why: "Industry leader", avail: "2 weeks"}),
   

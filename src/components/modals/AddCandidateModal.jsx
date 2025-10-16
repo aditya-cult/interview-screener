@@ -9,7 +9,6 @@ const AddCandidateModal = ({ onClose, onAdd, onUploadCSV }) => {
     name: '',
     phone: '',
     city: '',
-    area: '',
     current_status: '',
     education: '',
     expected_compensation: '',
@@ -178,32 +177,17 @@ const AddCandidateModal = ({ onClose, onAdd, onUploadCSV }) => {
           />
         </div>
 
-        <div className="grid grid-cols-2 gap-4">
-          <div>
-            <label className="block text-sm font-medium text-gray-300 mb-2">
-              City
-            </label>
-            <input
-              type="text"
-              value={formData.city}
-              onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-              className="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
-              placeholder="e.g., Bangalore"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-gray-300 mb-2">
-              Area
-            </label>
-            <input
-              type="text"
-              value={formData.area}
-              onChange={(e) => setFormData({ ...formData, area: e.target.value })}
-              className="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
-              placeholder="e.g., Koramangala"
-            />
-          </div>
+        <div>
+          <label className="block text-sm font-medium text-gray-300 mb-2">
+            City
+          </label>
+          <input
+            type="text"
+            value={formData.city}
+            onChange={(e) => setFormData({ ...formData, city: e.target.value })}
+            className="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            placeholder="e.g., Bangalore"
+          />
         </div>
 
         <div className="grid grid-cols-2 gap-4">

@@ -106,6 +106,9 @@ const ScheduleErrorsPage = ({ store }) => {
                         <StatusBadge status={
                           candidate.ai_call_status === 'Done' ? 'Call Done' :
                           candidate.ai_call_status === 'Scheduled' ? 'Call Scheduled' :
+                          candidate.ai_call_status === '1st retry scheduled' ? '1st Retry Scheduled' :
+                          candidate.ai_call_status === '2nd retry scheduled' ? '2nd Retry Scheduled' :
+                          candidate.ai_call_status === '3rd retry scheduled' ? '3rd Retry Scheduled' :
                           candidate.ai_call_status === 'Failed' ? 'Call Failed' : '--'
                         } />
                       </button>

@@ -61,18 +61,12 @@ const WhatsAppModal = ({ candidate, onClose, store }) => {
               {(candidate.wa_status === 'failed' || candidate.wa_status === 'WA Fail') && (
                 <div className="text-sm space-y-2">
                   <p>Last attempt failed. The message could not be delivered.</p>
-                  <p className="text-xs opacity-75">
-                    Last attempt: {new Date(candidate.audit_log?.[candidate.audit_log.length - 1]?.timestamp || Date.now()).toLocaleString()}
-                  </p>
                 </div>
               )}
 
               {candidate.wa_status === 'confirmation pending' && (
                 <div className="text-sm">
                   <p>Waiting for candidate to confirm a time slot.</p>
-                  <p className="text-xs opacity-75 mt-1">
-                    Message sent: {new Date(candidate.audit_log?.[candidate.audit_log.length - 1]?.timestamp || Date.now()).toLocaleString()}
-                  </p>
                 </div>
               )}
 
