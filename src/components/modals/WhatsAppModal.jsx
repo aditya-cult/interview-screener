@@ -89,7 +89,7 @@ const WhatsAppModal = ({ candidate, onClose, store }) => {
             <div className="bg-gray-900 rounded p-3 text-sm">
               <p className="text-gray-400 text-xs mb-1">System → Candidate</p>
               <p className="text-gray-300">
-                Hi {candidate.name}! We'd like to schedule an AI screening call for the Center Manager position at cult.fit. 
+                Hi {candidate.name}! We'd like to schedule an AI screening call for the Center Manager position at cultfit.in. 
                 Please select a convenient time slot.
               </p>
             </div>

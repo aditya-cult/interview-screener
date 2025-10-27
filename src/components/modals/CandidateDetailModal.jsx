@@ -119,8 +119,8 @@ const CandidateDetailModal = ({ candidate, onClose }) => {
                   </div>
                   
                   <div>
-                    <p className="text-xs text-gray-500 mb-1">Why cult.fit?</p>
-                    <p className="text-sm text-white leading-relaxed">{candidate.gform_data.why_cultfit}</p>
+                    <p className="text-xs text-gray-500 mb-1">Why cultfit.in?</p>
+                    <p className="text-sm text-gray-300">{candidate.gform_data.why_cultfit}</p>
                   </div>
                   
                   <div>

@@ -2,7 +2,7 @@
 
 ## ✅ What You Have
 
-A fully functional, **production-quality HR dashboard** for cult.fit Center Manager recruitment running on **http://localhost:8080**
+A fully functional, **production-quality HR dashboard** for cultfit.in Center Manager recruitment running on **http://localhost:8080**
 
 ## 🚀 Key Features Delivered
 

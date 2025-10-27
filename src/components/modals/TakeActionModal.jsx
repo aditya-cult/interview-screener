@@ -226,7 +226,7 @@ const TakeActionModal = ({ candidate, onClose, store }) => {
                 <span className="text-white ml-2">{candidate.gform_data.experience}</span>
               </div>
               <div>
-                <span className="text-gray-500">Why cult.fit:</span>
+                <span className="text-gray-500">Why cultfit.in:</span>
                 <span className="text-white ml-2">{candidate.gform_data.why_cultfit}</span>
               </div>
               <div>

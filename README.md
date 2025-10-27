@@ -1,6 +1,6 @@
-# AI Screener - cult.fit Center Manager Hiring Dashboard
+# AI Screener - cultfit.in Center Manager Hiring Dashboard
 
-A production-ready, dark-mode HR dashboard for screening and hiring Center Managers at cult.fit. This demo showcases a complete candidate management workflow with simulated WhatsApp messaging, AI voice screening, and intelligent hiring recommendations.
+A production-ready, dark-mode HR dashboard for screening and hiring Center Managers at cultfit.in. This demo showcases a complete candidate management workflow with simulated WhatsApp messaging, AI voice screening, and intelligent hiring recommendations.
 
 ## 🚀 Quick Start
 
@@ -323,7 +323,7 @@ npm install
 
 ## 📄 License
 
-This is a demo project for cult.fit hiring evaluation purposes.
+This is a demo project for cultfit.in hiring evaluation purposes.
 
 ## 👨‍💻 Development Notes
 
@@ -336,7 +336,7 @@ This is a demo project for cult.fit hiring evaluation purposes.
 
 ---
 
-**Built with ❤️ for cult.fit hiring team**
+**Built with ❤️ for cultfit.in hiring team**
 
 Ready to demo? Just run `npm run dev` and navigate to http://localhost:8080! 🚀
 

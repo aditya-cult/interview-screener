@@ -17,7 +17,7 @@ const Sidebar = ({ currentPage, onPageChange, counts }) => {
           </div>
           <div>
             <h1 className="text-xl font-bold text-white">AI Screener</h1>
-            <p className="text-xs text-gray-400 mt-0.5">cult.fit Hiring</p>
+            <p className="text-xs text-gray-400 mt-0.5">cultfit.in Hiring</p>
           </div>
         </div>
       </div>
